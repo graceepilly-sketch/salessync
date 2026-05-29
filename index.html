@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="sw">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mauzo na Stock Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="locked">
+    <section id="loginScreen" class="login-screen">
+      <form id="loginForm" class="login-card">
+        <span class="brand-mark">MS</span>
+        <div>
+          <p class="eyebrow">Karibu Mauzo Smart</p>
+          <h1>Login kuendelea na biashara yako</h1>
+          <p class="login-copy">Tumia username na password yoyote kuingia kwenye demo hii.</p>
+        </div>
+        <label>Username <input id="loginUsername" autocomplete="username" required /></label>
+        <label>Password <input id="loginPassword" type="password" autocomplete="current-password" required /></label>
+        <button type="submit">Login</button>
+      </form>
+    </section>
+
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">MS</span>
+        <div>
+          <strong>Mauzo Smart</strong>
+          <small>Local business system</small>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="active" data-tab="dashboard">Dashboard</button>
+        <button data-tab="products">Products & Stock</button>
+        <button data-tab="customers">Customers</button>
+        <button data-tab="sales">Record Sale</button>
+        <button data-tab="orders">Orders</button>
+        <button data-tab="bills">Bills</button>
+        <button data-tab="payments">Lipa Namba</button>
+      </nav>
+    </aside>
+
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Biashara dashboard</p>
+          <h1>Mauzo, stock, wateja na reports</h1>
+        </div>
+        <div class="top-actions">
+          <button id="themeToggle" class="ghost" type="button">Dark mode</button>
+          <button id="logoutButton" class="ghost" type="button">Logout</button>
+          <button id="seedButton" class="ghost" type="button">Weka sample data</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="tab-page active">
+        <section class="cta-panel">
+          <div>
+            <p class="eyebrow">Sales analytics</p>
+            <h2>Fuatilia mauzo na faida kwa haraka</h2>
+            <p>Angalia report, rekodi mauzo mapya, na fuatilia trends za biashara yako kila siku.</p>
+          </div>
+          <div class="cta-actions">
+            <button type="button" data-jump="sales">Get Started</button>
+            <button type="button" class="ghost" data-jump="dashboard">View Report</button>
+            <button type="button" class="ghost" data-jump="sales">Track Sales</button>
+          </div>
+        </section>
+
+        <div class="summary-grid">
+          <article class="metric">
+            <span>Mauzo mwezi huu</span>
+            <strong id="monthSales">TZS 0</strong>
+          </article>
+          <article class="metric">
+            <span>Faida mwezi huu</span>
+            <strong id="monthProfit">TZS 0</strong>
+          </article>
+          <article class="metric">
+            <span>Actual profit</span>
+            <strong id="actualProfit">TZS 0</strong>
+          </article>
+          <article class="metric">
+            <span>Stock value</span>
+            <strong id="stockValue">TZS 0</strong>
+          </article>
+          <article class="metric">
+            <span>Bills zisizolipwa</span>
+            <strong id="unpaidBills">TZS 0</strong>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel chart-panel">
+            <div class="panel-head">
+              <h2>Sales Analytics</h2>
+              <small>Mauzo ya siku za karibuni</small>
+            </div>
+            <div id="salesChart" class="chart-bars"></div>
+          </section>
+
+          <section class="panel chart-panel">
+            <div class="panel-head">
+              <h2>Profit Trends</h2>
+              <small>Faida kwa siku</small>
+            </div>
+            <div id="profitChart" class="chart-bars profit"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Bidhaa Zinazochukuliwa Sana</h2>
+              <small>Based on sales records</small>
+            </div>
+            <div id="topProducts" class="data-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Maeneo na Bidhaa Wanazopendelea</h2>
+              <small>Customer location analysis</small>
+            </div>
+            <div id="locationInsights" class="data-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Alerts</h2>
+              <small>Mambo ya kuangalia haraka</small>
+            </div>
+            <div id="alertsList" class="data-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Recommendations</h2>
+              <small>Mapendekezo ya biashara</small>
+            </div>
+            <div id="recommendationsList" class="data-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="products" class="tab-page">
+        <div class="split">
+          <form id="productForm" class="panel form-panel">
+            <h2>Product / Stock Item</h2>
+            <input type="hidden" id="productId" />
+            <label>Jina la bidhaa <input id="productName" required /></label>
+            <label>Category <input id="productCategory" placeholder="Mfano: vinywaji" /></label>
+            <label>Bei uliyonunulia <input id="productCost" type="number" min="0" required /></label>
+            <label>Bei ya kuuza <input id="productPrice" type="number" min="0" required /></label>
+            <label>Stock iliyopo <input id="productStock" type="number" min="0" required /></label>
+            <label>Low stock alert <input id="productMinStock" type="number" min="0" value="5" /></label>
+            <div class="form-actions">
+              <button type="submit">Hifadhi Product</button>
+              <button type="button" class="ghost" data-clear="product">Safisha</button>
+            </div>
+          </form>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Products Zetu</h2>
+              <input id="productSearch" type="search" placeholder="Tafuta product..." />
+            </div>
+            <div id="productsTable" class="table-wrap"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="customers" class="tab-page">
+        <div class="split">
+          <form id="customerForm" class="panel form-panel">
+            <h2>Taarifa ya Mteja</h2>
+            <input type="hidden" id="customerId" />
+            <label>Majina <input id="customerName" required /></label>
+            <label>Namba ya simu <input id="customerPhone" required /></label>
+            <label>Sehemu anayotoka <input id="customerLocation" required /></label>
+            <label>Maelezo <textarea id="customerNotes" rows="4"></textarea></label>
+            <div class="form-actions">
+              <button type="submit">Hifadhi Mteja</button>
+              <button type="button" class="ghost" data-clear="customer">Safisha</button>
+            </div>
+          </form>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Wateja</h2>
+              <input id="customerSearch" type="search" placeholder="Tafuta mteja..." />
+            </div>
+            <div id="customersTable" class="table-wrap"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="sales" class="tab-page">
+        <div class="split">
+          <form id="saleForm" class="panel form-panel">
+            <h2>Record Sale</h2>
+            <label>Mteja <select id="saleCustomer" required></select></label>
+            <label>Bidhaa <select id="saleProduct" required></select></label>
+            <label>Quantity <input id="saleQuantity" type="number" min="1" value="1" required /></label>
+            <label>Bei uliyouza kwa item <input id="salePrice" type="number" min="0" required /></label>
+            <label>Payment method
+              <select id="salePaymentMethod">
+                <option>Cash</option>
+                <option>M-Pesa</option>
+                <option>Tigo Pesa</option>
+                <option>Airtel Money</option>
+                <option>Halopesa</option>
+                <option>Bank</option>
+              </select>
+            </label>
+            <label>Status
+              <select id="saleStatus">
+                <option>Paid</option>
+                <option>Partial</option>
+                <option>Unpaid</option>
+              </select>
+            </label>
+            <div class="preview-box" id="salePreview">Total: TZS 0</div>
+            <button type="submit">Hifadhi Mauzo</button>
+          </form>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Historia ya Mauzo</h2>
+              <input id="saleSearch" type="search" placeholder="Tafuta mauzo..." />
+            </div>
+            <div id="salesTable" class="table-wrap"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="orders" class="tab-page">
+        <div class="split">
+          <form id="orderForm" class="panel form-panel">
+            <h2>Place Order</h2>
+            <label>Mteja <select id="orderCustomer" required></select></label>
+            <label>Bidhaa <select id="orderProduct" required></select></label>
+            <label>Quantity <input id="orderQuantity" type="number" min="1" value="1" required /></label>
+            <label>Order status
+              <select id="orderStatus">
+                <option>Pending</option>
+                <option>Confirmed</option>
+                <option>Delivered</option>
+                <option>Cancelled</option>
+              </select>
+            </label>
+            <label>Payment status
+              <select id="orderPaymentStatus">
+                <option>Unpaid</option>
+                <option>Paid</option>
+              </select>
+            </label>
+            <label>Payment method
+              <select id="orderPaymentMethod">
+                <option>Cash</option>
+                <option>M-Pesa</option>
+                <option>Tigo Pesa</option>
+                <option>Airtel Money</option>
+                <option>Halopesa</option>
+                <option>Bank</option>
+              </select>
+            </label>
+            <label>Maelezo <textarea id="orderNotes" rows="4"></textarea></label>
+            <button type="submit">Hifadhi Order</button>
+          </form>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Orders</h2>
+              <small>Unaweza kubadili status kwa ku-edit baadaye kwenye code</small>
+            </div>
+            <div id="ordersTable" class="table-wrap"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="bills" class="tab-page">
+        <div class="split">
+          <form id="billForm" class="panel form-panel">
+            <h2>Record Bills</h2>
+            <label>Bill name <input id="billName" required placeholder="Kodi, umeme, usafiri..." /></label>
+            <label>Kiasi <input id="billAmount" type="number" min="0" required /></label>
+            <label>Due date <input id="billDueDate" type="date" required /></label>
+            <label>Status
+              <select id="billStatus">
+                <option>Unpaid</option>
+                <option>Paid</option>
+              </select>
+            </label>
+            <button type="submit">Hifadhi Bill</button>
+          </form>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Bills</h2>
+              <small>Expenses za biashara</small>
+            </div>
+            <div id="billsTable" class="table-wrap"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="payments" class="tab-page">
+        <div class="split">
+          <form id="paymentForm" class="panel form-panel">
+            <h2>Lipa Namba / Till Settings</h2>
+            <label>Mtandao <input id="paymentNetwork" required placeholder="M-Pesa, Tigo Pesa..." /></label>
+            <label>Lipa namba <input id="paymentNumber" required /></label>
+            <label>Jina linaloonekana <input id="paymentOwner" required /></label>
+            <button type="submit">Hifadhi Lipa Namba</button>
+          </form>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Payment Accounts</h2>
+              <small>Hii ni kwa kurekodi. API halisi itaongezwa baadaye.</small>
+            </div>
+            <div id="paymentsTable" class="table-wrap"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
